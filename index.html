@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Playbook: Bank Negara Malaysia — iZeno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <style>
+    :root {
+      --accent:      #FF671D;
+      --accent-dim:  #FF671D22;
+      --accent-dark: #CC4A08;
+      --bg:          #F4F1EC;
+      --bg-raised:   #EDE9E2;
+      --bg-sunken:   #E5E0D7;
+      --ink:         #1A1714;
+      --ink-mid:     #5A5550;
+      --ink-muted:   #9A948E;
+      --rule:        #D8D2C8;
+      --rule-strong: #B8B0A6;
+      --radius-sm:   2px;
+      --radius-md:   4px;
+      --radius-lg:   8px;
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-fast:    120ms;
+      --dur-base:    240ms;
+      --dur-slow:    480ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: var(--accent); color: #fff; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      background: var(--bg);
+      color: var(--ink-mid);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color var(--dur-fast); }
+    a:hover { color: var(--accent-dark); }
+    strong { font-weight: 500; color: var(--ink); }
+    code { font-family: 'DM Sans', monospace; font-size: 12px; background: var(--bg-sunken); border: 1px solid var(--rule); padding: 1px 6px; color: var(--ink-mid); border-radius: var(--radius-sm); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .display {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(52px, 7.5vw, 80px);
+      font-weight: 900; line-height: 0.92; letter-spacing: -0.02em;
+      text-transform: uppercase; text-wrap: balance; color: var(--ink);
+    }
+    .display em { font-style: normal; color: var(--accent); }
+
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 700; line-height: 1.08; letter-spacing: -0.01em;
+      text-transform: uppercase; text-wrap: balance; color: var(--ink);
+    }
+
+    h3 {
+      font-family: 'Barlow', sans-serif;
+      font-size: 16px; font-weight: 800; line-height: 1.3;
+      letter-spacing: -0.01em; color: var(--ink);
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-family: 'Barlow', sans-serif; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.10em; text-transform: uppercase; color: var(--accent); text-decoration: none;
+    }
+    .eyebrow::before { content: ''; display: inline-block; width: 32px; height: 2px; background: var(--accent); flex-shrink: 0; }
+
+    /* ── HEADER ── */
+    .header { border-bottom: 1px solid var(--rule); padding: 96px 0 80px; }
+    .header-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+      display: grid; grid-template-columns: 7fr 5fr; gap: 4rem; align-items: end;
+    }
+    .header-left .eyebrow { margin-bottom: 1.375rem; animation: fadeUp 0.55s var(--ease-out) both; animation-delay: 0s; }
+    .header-left .display { margin-bottom: 1.5rem; animation: fadeUp 0.55s var(--ease-out) both; animation-delay: 0.1s; }
+    .header-sub {
+      font-size: 0.9375rem; color: var(--ink-mid); font-weight: 300;
+      line-height: 1.75; max-width: 480px; margin-bottom: 2rem;
+      animation: fadeUp 0.55s var(--ease-out) both; animation-delay: 0.25s;
+    }
+    .meta-stack { display: flex; flex-direction: column; gap: 7px; animation: fadeUp 0.55s var(--ease-out) both; animation-delay: 0.35s; }
+    .meta-row { display: flex; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--ink-muted); }
+    .meta-row i { color: var(--accent); font-size: 10px; width: 14px; }
+
+    .header-right { display: flex; flex-direction: column; gap: 0; animation: fadeUp 0.55s var(--ease-out) both; animation-delay: 0.1s; }
+    .h-stat { background: var(--bg-raised); border: 1px solid var(--rule); border-bottom: none; padding: 22px 26px; position: relative; }
+    .h-stat:last-child { border-bottom: 1px solid var(--rule); }
+    .h-stat::before { content: ''; position: absolute; left: 0; top: 0; width: 3px; height: 100%; background: var(--accent); }
+    .h-stat-val { font-family: 'Barlow Condensed', sans-serif; font-size: 42px; font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .h-stat-lbl { font-size: 0.78rem; color: var(--ink-mid); font-weight: 300; line-height: 1.5; }
+    .h-stat-src { margin-top: 6px; }
+    .h-stat-src a { font-size: 0.68rem; color: var(--ink-muted); text-decoration: none; }
+    .h-stat-src a:hover { color: var(--accent); }
+
+    /* ── TOC ── */
+    .toc-bar { background: var(--ink); border-bottom: 1px solid #2A2520; overflow-x: auto; }
+    .toc-inner { max-width: 1100px; margin: 0 auto; padding: 0 2rem; display: flex; }
+    .toc-a {
+      display: flex; align-items: center; gap: 7px; padding: 15px 16px;
+      text-decoration: none;
+      font-family: 'Barlow', sans-serif; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: rgba(255,255,255,0.38); border-bottom: 2px solid transparent;
+      white-space: nowrap; transition: color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .toc-a:hover { color: #fff; border-bottom-color: var(--accent); text-decoration: none; }
+    .toc-n { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; font-weight: 700; color: var(--accent); opacity: 0.7; }
+
+    /* ── PAGE WRAP ── */
+    .page-wrap { max-width: 1100px; margin: 0 auto; padding: 0 2rem 10rem; }
+
+    /* ── SECTION ── */
+    .section {
+      padding: 5.5rem 0; border-bottom: 1px solid var(--rule);
+      opacity: 0; transform: translateY(20px);
+      transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+    }
+    .section.visible { opacity: 1; transform: translateY(0); }
+    .section:last-child { border-bottom: none; }
+
+    .sec-header { display: grid; grid-template-columns: 60px 1fr; gap: 1.75rem; align-items: start; margin-bottom: 3rem; }
+    .sec-num { font-family: 'Barlow Condensed', sans-serif; font-size: 76px; font-weight: 900; color: var(--rule); line-height: 1; user-select: none; margin-top: -6px; letter-spacing: -0.03em; }
+    .sec-title-block .eyebrow { margin-bottom: 10px; }
+    .sec-sub { margin-top: 8px; font-size: 0.9375rem; color: var(--ink-muted); font-weight: 300; line-height: 1.7; }
+
+    /* ── DIVIDER ── */
+    .divider { display: flex; align-items: center; gap: 1rem; margin: 2.5rem 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+    .divider-diamond { width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); flex-shrink: 0; }
+
+    /* ── EXEC HERO ── */
+    .exec-hero { display: grid; grid-template-columns: 7fr 5fr; gap: 0; border: 1px solid var(--rule); margin-bottom: 2px; }
+    .exec-main { padding: 2.75rem 3rem; border-right: 1px solid var(--rule); }
+    .exec-main p { font-size: 1rem; color: var(--ink-mid); line-height: 1.75; font-weight: 300; margin-bottom: 1.5rem; }
+    .exec-main p:last-child { margin-bottom: 0; }
+    .exec-main p .lead { font-family: 'Barlow Condensed', sans-serif; font-size: 1.125rem; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; color: var(--ink); display: block; margin-bottom: 0.375rem; }
+
+    .exec-aside { padding: 2.75rem 2.25rem; background: var(--ink); display: flex; flex-direction: column; justify-content: center; }
+    .hero-stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(80px, 9vw, 108px); font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+    .hero-stat-label { font-family: 'Barlow', sans-serif; font-size: 0.875rem; font-weight: 700; color: rgba(255,255,255,0.88); line-height: 1.5; margin-bottom: 1.25rem; }
+    .hero-stat-context { font-size: 0.78rem; color: rgba(255,255,255,0.42); line-height: 1.7; font-weight: 300; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem; }
+    .hero-stat-context a { color: var(--accent); text-decoration-color: rgba(255,103,29,0.4); }
+
+    .exec-signal-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--rule); border: 1px solid var(--rule); border-top: none; margin-bottom: 2px; }
+    .exec-signal { background: var(--bg-raised); padding: 1.5rem 1.75rem; position: relative; overflow: hidden; }
+    .exec-signal::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+    .exec-signal:hover::before { transform: scaleX(1); }
+    .exec-signal:hover { background: var(--bg-sunken); }
+    .signal-val { font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -0.02em; margin-bottom: 5px; }
+    .signal-lbl { font-size: 0.78rem; color: var(--ink-mid); line-height: 1.5; font-weight: 300; margin-bottom: 7px; }
+    .signal-src a { font-size: 0.63rem; color: var(--ink-muted); text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; font-family: 'Barlow', sans-serif; font-weight: 600; }
+    .signal-src a:hover { color: var(--accent); }
+
+    /* ── VALUE GRID ── */
+    .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--rule); border: 1px solid var(--rule); }
+    .value-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .value-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .value-card { background: var(--bg); padding: 2.5rem 1.875rem; position: relative; overflow: hidden; }
+    .value-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+    .value-card:hover::before { transform: scaleX(1); }
+    .value-card:hover { background: var(--bg-raised); }
+    .vc-num { font-family: 'Barlow Condensed', sans-serif; font-size: 60px; font-weight: 900; color: var(--rule); line-height: 1; margin-bottom: 1rem; letter-spacing: -0.02em; user-select: none; }
+    .value-card h3 { font-size: 14px; margin-bottom: 0.75rem; }
+    .value-card p { font-size: 0.84rem; color: var(--ink-mid); line-height: 1.72; font-weight: 300; }
+
+    /* ── TOOL CARDS (charging-grid variant) ── */
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--rule); border: 1px solid var(--rule); }
+    .tool-card { background: var(--bg); padding: 2.75rem 2.25rem; position: relative; overflow: hidden; }
+    .tool-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+    .tool-card:hover::before { transform: scaleX(1); }
+    .tool-card:hover { background: var(--bg-raised); }
+    .tc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.375rem; }
+    .tc-icon { font-size: 18px; color: var(--accent); }
+    .tc-badge { font-family: 'Barlow', sans-serif; font-size: 0.63rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid; padding: 3px 10px; border-radius: var(--radius-sm); }
+    .tc-badge.replace { color: #991B1B; border-color: #E8B4B4; background: #FEF2F2; }
+    .tc-badge.integrate { color: #1A5C20; border-color: #A8C4A0; background: #EEF4E8; }
+    .tc-badge.complement { color: #7C3D10; border-color: #E8C480; background: #FEF8E8; }
+    .tool-card h3 { font-size: 17px; margin-bottom: 1rem; }
+    .tool-card p { font-size: 0.9375rem; color: var(--ink-mid); line-height: 1.82; font-weight: 300; margin-bottom: 0.875rem; }
+    .tool-card p:last-child { margin-bottom: 0; }
+    .tool-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 0.75rem; }
+    .tool-card ul li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.8125rem; color: var(--ink-mid); line-height: 1.55; font-weight: 300; }
+    .tool-card ul li i { color: var(--accent); flex-shrink: 0; margin-top: 3px; font-size: 9px; }
+
+    /* ── TIMELINE ── */
+    .ts-items { display: flex; flex-direction: column; gap: 2px; }
+    .ts-card { border: 1px solid var(--rule); background: var(--bg); padding: 1.75rem 2.125rem; position: relative; overflow: hidden; }
+    .ts-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--rule); transition: background var(--dur-base) var(--ease-out); }
+    .ts-card:hover::before { background: var(--accent); }
+    .ts-hdr { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; flex-wrap: wrap; }
+    .ts-step { font-family: 'Barlow', sans-serif; font-size: 0.63rem; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--accent); }
+    .ts-badge { font-family: 'Barlow', sans-serif; font-size: 0.63rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--rule); padding: 2px 9px; color: var(--ink-muted); background: var(--bg-raised); border-radius: var(--radius-sm); }
+    .ts-card p { font-size: 0.875rem; color: var(--ink-mid); line-height: 1.72; font-weight: 300; }
+    .ts-card ul { list-style: none; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 6px; }
+    .ts-card ul li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.8125rem; color: var(--ink-mid); line-height: 1.55; font-weight: 300; }
+    .ts-card ul li i { color: var(--accent); flex-shrink: 0; margin-top: 3px; font-size: 9px; }
+
+    /* ── PERSONA CARDS (lic-stack variant) ── */
+    .persona-stack { display: flex; flex-direction: column; gap: 2px; }
+    .persona-card { border: 1px solid var(--rule); display: grid; grid-template-columns: 200px 1fr; }
+    .persona-label { background: var(--bg-raised); border-right: 1px solid var(--rule); padding: 2.25rem 1.625rem; display: flex; flex-direction: column; justify-content: center; }
+    .persona-role { font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 700; line-height: 1.15; text-transform: uppercase; letter-spacing: -0.01em; color: var(--ink); }
+    .persona-content { padding: 2.25rem 2.5rem; background: var(--bg); }
+    .persona-content p { font-size: 0.9375rem; color: var(--ink-mid); line-height: 1.82; font-weight: 300; margin-bottom: 0.75rem; }
+    .persona-content p:last-child { margin-bottom: 0; }
+
+    /* ── DISCOVERY Q ── */
+    .dq-grid { display: flex; flex-direction: column; gap: 2px; }
+    .dq-group-label {
+      font-family: 'Barlow', sans-serif; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+      padding: 1rem 1.75rem; background: var(--ink); margin-top: 2px;
+    }
+    .dq-item {
+      border: 1px solid var(--rule); background: var(--bg); padding: 1.125rem 1.75rem;
+      font-size: 0.9375rem; color: var(--ink-mid); line-height: 1.72; font-weight: 300;
+      font-style: italic; position: relative; overflow: hidden;
+    }
+    .dq-item::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--rule); transition: background var(--dur-base) var(--ease-out); }
+    .dq-item:hover::before { background: var(--accent); }
+    .dq-item:hover { background: var(--bg-raised); }
+
+    /* ── PRINCIPLE BOX ── */
+    .principle-box {
+      border: 1px solid var(--rule); background: var(--ink); padding: 3.25rem;
+      display: grid; grid-template-columns: 7fr 5fr; gap: 3rem; margin-top: 2px;
+    }
+    .pb-main h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; color: #fff; margin-bottom: 1rem; line-height: 1.08; }
+    .pb-main p { font-size: 0.9375rem; color: rgba(255,255,255,0.52); line-height: 1.82; font-weight: 300; }
+    .pb-main p strong { color: var(--accent); font-weight: 500; }
+    .pb-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .pb-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.875rem; color: rgba(255,255,255,0.46); line-height: 1.6; font-weight: 300; }
+    .pb-list li i { color: var(--accent); flex-shrink: 0; margin-top: 4px; font-size: 9px; }
+
+    /* ── STORY CARDS (refs-grid variant) ── */
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2px; background: var(--rule); border: 1px solid var(--rule); }
+    .story-cell { background: var(--bg); padding: 1.75rem; position: relative; overflow: hidden; }
+    .story-cell::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+    .story-cell:hover::before { transform: scaleX(1); }
+    .story-cell:hover { background: var(--bg-raised); }
+    .story-industry { font-family: 'Barlow', sans-serif; font-size: 0.63rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 8px; }
+    .story-cell a.story-title { font-family: 'Barlow', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--ink); display: block; margin-bottom: 8px; line-height: 1.4; text-decoration: none; transition: color var(--dur-fast); }
+    .story-cell a.story-title:hover { color: var(--accent); }
+    .story-cell p { font-size: 0.8125rem; color: var(--ink-mid); line-height: 1.65; font-weight: 300; }
+    .story-cell blockquote { font-size: 0.78rem; color: var(--ink-muted); line-height: 1.6; font-style: italic; border-left: 2px solid var(--accent); padding-left: 12px; margin-top: 10px; }
+
+    /* ── CONNECTOR BAND ── */
+    .connector-band { border: 1px solid var(--rule); border-top: none; padding: 1.125rem 2.25rem; background: var(--bg-raised); font-size: 0.875rem; color: var(--ink-mid); line-height: 1.7; }
+    .connector-band i { color: var(--accent); margin-right: 8px; }
+    .connector-band strong { color: var(--ink); }
+
+    /* ── WARN BOX ── */
+    .warn-box { background: #FEF3E8; border: 1px solid #E8B080; border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-top: 1rem; display: flex; gap: 12px; align-items: flex-start; }
+    .warn-box i { color: #C8520A; font-size: 12px; flex-shrink: 0; margin-top: 3px; }
+    .warn-box p { font-size: 0.8125rem; color: #7A3B0A; margin: 0; line-height: 1.65; font-weight: 300; }
+    .warn-box p strong { color: #5A2C08; }
+
+    /* ── COMPETITIVE TABLE ── */
+    .comp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; border: 1px solid var(--rule); }
+    .comp-table th { text-align: left; padding: 12px 16px; background: var(--ink); color: rgba(255,255,255,0.7); font-family: 'Barlow', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid #2A2520; }
+    .comp-table td { padding: 12px 16px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink-mid); font-weight: 300; line-height: 1.6; }
+    .comp-table tr:hover td { background: var(--bg-raised); }
+    .comp-table td:first-child { font-weight: 500; color: var(--ink); font-family: 'Barlow', sans-serif; font-size: 0.78rem; }
+
+    /* ── REF PILLS ── */
+    a.ref-pill { display: inline-flex; align-items: center; gap: 3px; font-family: 'Barlow', sans-serif; font-size: 0.63rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(255,103,29,0.3); background: var(--accent-dim); padding: 1px 7px; text-decoration: none; margin-left: 4px; vertical-align: middle; border-radius: var(--radius-sm); transition: background var(--dur-fast), color var(--dur-fast); }
+    a.ref-pill:hover { background: var(--accent); color: white; }
+
+    /* ── FOOTER ── */
+    .page-footer { background: var(--ink); padding: 3rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 3rem; flex-wrap: wrap; }
+    .footer-col { flex: 1; min-width: 150px; }
+    .footer-lbl { font-family: 'Barlow', sans-serif; font-size: 0.63rem; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: rgba(255,255,255,0.22); margin-bottom: 6px; }
+    .footer-val { font-size: 0.8125rem; color: rgba(255,255,255,0.48); line-height: 1.6; font-weight: 300; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .header-inner { grid-template-columns: 1fr; }
+      .header-right { display: none; }
+      .exec-hero { grid-template-columns: 1fr; }
+      .exec-main { border-right: none; border-bottom: 1px solid var(--rule); }
+      .exec-signal-row { grid-template-columns: 1fr 1fr; }
+      .value-grid, .value-grid.cols-4 { grid-template-columns: 1fr 1fr; }
+      .tool-grid { grid-template-columns: 1fr; }
+      .persona-card { grid-template-columns: 1fr; }
+      .persona-label { border-right: none; border-bottom: 1px solid var(--rule); }
+      .principle-box { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 640px) {
+      .exec-signal-row { grid-template-columns: 1fr; }
+      .value-grid, .value-grid.cols-4, .value-grid.cols-2 { grid-template-columns: 1fr; }
+      .header { padding: 68px 0 52px; }
+      .section { padding: 3.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="eyebrow">Partner Playbook · iZeno Prospect Strategy</div>
+      <h1 class="display" style="margin-top:1.25rem;">Bank Negara<br/><em>Malaysia</em></h1>
+      <p class="header-sub">A comprehensive partner playbook for iZeno's approach to Bank Negara Malaysia — covering account context, pain points, tool-by-tool displacement strategy, target personas, discovery questions, customer stories, and a phased engagement plan.</p>
+      <div class="meta-stack">
+        <div class="meta-row"><i class="fa-solid fa-user"></i><span>Rene Wong · Strategic Channel Manager</span></div>
+        <div class="meta-row"><i class="fa-regular fa-calendar"></i><span>May 2026</span></div>
+        <div class="meta-row"><i class="fa-solid fa-building"></i><span>Channel Sales · iZeno Partnership</span></div>
+        <div class="meta-row"><i class="fa-solid fa-tag"></i><span>Nagios · Dynatrace · ThousandEyes · NetScout</span></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="h-stat">
+        <div class="h-stat-val">~3,000</div>
+        <div class="h-stat-lbl">BNM employees — Malaysia's central bank</div>
+        <div class="h-stat-src"><a href="https://www.bnm.gov.my" target="_blank">bnm.gov.my</a></div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-val">4 Tools</div>
+        <div class="h-stat-lbl">Operating in isolation — no unified root cause analysis</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-val">≤120min</div>
+        <div class="h-stat-lbl">Max tolerable downtime per incident — BNM's own RMiT policy</div>
+        <div class="h-stat-src"><a href="https://www.bnm.gov.my/rmit" target="_blank">RMiT Policy Document</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TOC -->
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a href="#context" class="toc-a"><span class="toc-n">01</span>&nbsp;Account Context</a>
+    <a href="#pain" class="toc-a"><span class="toc-n">02</span>&nbsp;Pain Points</a>
+    <a href="#tools" class="toc-a"><span class="toc-n">03</span>&nbsp;Tool Strategy</a>
+    <a href="#personas" class="toc-a"><span class="toc-n">04</span>&nbsp;Personas</a>
+    <a href="#discovery" class="toc-a"><span class="toc-n">05</span>&nbsp;Discovery</a>
+    <a href="#value" class="toc-a"><span class="toc-n">06</span>&nbsp;Value Proposition</a>
+    <a href="#stories" class="toc-a"><span class="toc-n">07</span>&nbsp;Customer Stories</a>
+    <a href="#engagement" class="toc-a"><span class="toc-n">08</span>&nbsp;Engagement Plan</a>
+  </div>
+</nav>
+
+<main class="page-wrap">
+
+  <!-- §01 Account Context -->
+  <section id="context" class="section">
+    <div class="sec-header">
+      <div class="sec-num" aria-hidden="true">01</div>
+      <div class="sec-title-block">
+        <div class="eyebrow">Strategic Context</div>
+        <h2>Account Context</h2>
+        <p class="sec-sub">Bank Negara Malaysia is Malaysia's central bank — responsible for monetary stability, financial regulation, and the nation's digital transformation agenda</p>
+      </div>
+    </div>
+
+    <div class="exec-hero">
+      <div class="exec-main">
+        <p><span class="lead">Mission-Critical Technology Estate.</span>BNM's infrastructure underpins national payment systems (<strong>RENTAS/RTGS</strong>), <strong>SWIFT</strong> cross-border operations, financial regulation, and cybersecurity oversight for the entire Malaysian financial ecosystem. Downtime is not an operational inconvenience — it is a national financial stability risk.</p>
+        <p><span class="lead">Ambitious Digital Transformation.</span>BNM is executing the <strong>Financial Sector Blueprint 2022–2026</strong> spanning AI governance, open finance APIs, digital identity, CBDC exploration (<strong>Project Mawar</strong>), and a <strong>Digital Asset Innovation Hub</strong> launched June 2025 piloting ringgit stablecoins and tokenised deposits with 30+ domestic and international players.</p>
+        <p><span class="lead">They Regulate What They Must Also Practice.</span>BNM's own <strong>RMiT (Risk Management in Technology)</strong> policy mandates strict uptime thresholds for all Malaysian financial institutions. BNM recently fined Bank Simpanan Nasional <strong>RM995,000</strong> for breaching these thresholds — they must lead by example. Siloed monitoring tools that slow root cause analysis directly threaten compliance with their own standards.</p>
+      </div>
+      <div class="exec-aside">
+        <div class="hero-stat-num">4hrs</div>
+        <div class="hero-stat-label">Maximum cumulative unplanned downtime on a rolling 12-month basis under BNM's RMiT policy</div>
+        <div class="hero-stat-context">BNM fined BSN RM995,000 in June 2025 for exceeding this threshold. With four siloed monitoring tools adding 30–45 minutes to every incident triage, BNM's own compliance is at risk.<br/><br/><a href="https://www.businesstoday.com.my/2025/07/30/bnm-fines-bsn-rm995000-for-weak-critical-system-leading-to-service-disruption/" target="_blank">BusinessToday · BSN Penalty ↗</a></div>
+      </div>
+    </div>
+
+    <div class="exec-signal-row">
+      <div class="exec-signal">
+        <div class="signal-val">5</div>
+        <div class="signal-lbl">Digital banks now operational — 2.4M customers, RM4.2B deposits</div>
+        <div class="signal-src"><a href="https://fintechnews.my/57498/digital-banking-news-malaysia/dime-framework-digital-bank/" target="_blank">FintechNews MY · 2026</a></div>
+      </div>
+      <div class="exec-signal">
+        <div class="signal-val">30+</div>
+        <div class="signal-lbl">Players engaged in Digital Asset Innovation Hub since June 2025</div>
+        <div class="signal-src"><a href="https://www.theasianbanker.com/press-releases/bank-negara-malaysia-onboards-ringgit-stablecoin-and-tokenised-deposit-pilots-under-digital-asset-innovation-hub" target="_blank">Asian Banker · 2026</a></div>
+      </div>
+      <div class="exec-signal">
+        <div class="signal-val">24/7</div>
+        <div class="signal-lbl">RENTAS settlement target via Project Mawar wholesale CBDC</div>
+        <div class="signal-src"><a href="https://www.bernama.com/en/news.php/general/target=%27_blank%27?id=2453187" target="_blank">Bernama · 2025</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- §02 Pain Points -->
+  <section id="pain" class="section">
+    <div class="sec-header">
+      <div class="sec-num" aria-hidden="true">02</div>
+      <div class="sec-title-block">
+        <div class="eyebrow">Challenges</div>
+        <h2>Pain Points &amp; Challenges</h2>
+        <p class="sec-sub">Four isolated monitoring tools create classic fragmentation — here are the specific pain points iZeno should surface</p>
+      </div>
+    </div>
+
+    <div class="value-grid cols-2">
+      <div class="value-card">
+        <div class="vc-num" aria-hidden="true">01</div>
+        <h3>Root Cause Analysis is Painful</h3>
+        <p>With Nagios, Dynatrace, NetScout, and ThousandEyes all operating in isolation, engineers must manually correlate data across separate dashboards during incidents. No single pane of glass — jumping between tools adds <strong>30–45 minutes to every incident triage</strong>.</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num" aria-hidden="true">02</div>
+        <h3>Slow Incident Response (MTTR)</h3>
+        <p>Industry data shows Malaysian banks average <strong>4-hour MTTR</strong>. Fragmented tooling is a primary driver. BNM's own RMiT policy limits downtime to 120 minutes per incident — prolonged triage from siloed tools directly threatens compliance.</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num" aria-hidden="true">03</div>
+        <h3>High Total Cost of Ownership</h3>
+        <p>Four separate monitoring platforms = four license costs, four training curricula, four maintenance windows, four vendor relationships. Dynatrace's per-host pricing becomes expensive at scale. Nagios requires significant staff overhead.</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num" aria-hidden="true">04</div>
+        <h3>Vendor Lock-in &amp; Proprietary Agents</h3>
+        <p>Dynatrace relies on proprietary OneAgent instrumentation. Data locked in proprietary formats. As BNM modernises toward open finance and cloud-native infrastructure, proprietary agents become an obstacle to flexibility.</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num" aria-hidden="true">05</div>
+        <h3>Legacy Tool Limitations</h3>
+        <p>Nagios is designed for static, on-premise environments. It lacks native support for microservices, containers, cloud APIs, and distributed tracing — all critical as BNM moves toward digital asset platforms, CBDC, and modern payment infrastructure.</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num" aria-hidden="true">06</div>
+        <h3>Compliance &amp; Audit Complexity</h3>
+        <p>BNM must report technology risk metrics to its board and maintain audit evidence. Aggregating compliance data from four separate tools — service availability, incident response, patching status — creates manual work and audit risk.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- §03 Tool Strategy -->
+  <section id="tools" class="section">
+    <div class="sec-header">
+      <div class="sec-num" aria-hidden="true">03</div>
+      <div class="sec-title-block">
+        <div class="eyebrow">Displacement Strategy</div>
+        <h2>Tool-by-Tool Analysis</h2>
+        <p class="sec-sub">How Grafana maps against each of BNM's current tools — integrate, replace, or complement</p>
+      </div>
+    </div>
+
+    <div class="tool-grid">
+      <div class="tool-card">
+        <div class="tc-top">
+          <div class="tc-icon"><i class="fa-solid fa-server"></i></div>
+          <span class="tc-badge replace">Replace</span>
+        </div>
+        <h3>Nagios</h3>
+        <p><strong>Current role:</strong> Basic infrastructure monitoring — ping checks, CPU/memory/disk alerts, SNMP polling. Heavily script-based, requires manual configuration.</p>
+        <p><strong>Why replace:</strong> No native support for metrics visualisation, log aggregation, distributed tracing, or cloud-native infrastructure. Maintaining check scripts requires significant FTE overhead.</p>
+        <ul>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Grafana Cloud Metrics (Mimir)</strong> replaces infrastructure checks with Prometheus-compatible metrics at scale</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Grafana Alloy</strong> replaces the Nagios agent/plugin model with a single, vendor-neutral OpenTelemetry collector</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Grafana Alerting</strong> provides multi-dimensional alerting Nagios's threshold-based alerts cannot match</li>
+        </ul>
+      </div>
+      <div class="tool-card">
+        <div class="tc-top">
+          <div class="tc-icon"><i class="fa-solid fa-code"></i></div>
+          <span class="tc-badge replace">Replace</span>
+        </div>
+        <h3>Dynatrace</h3>
+        <p><strong>Current role:</strong> APM — distributed tracing, code-level visibility, AI-powered root cause analysis (Davis AI). Proprietary OneAgent instrumentation.</p>
+        <p><strong>Why replace:</strong> Proprietary agent creates vendor lock-in. Per-host pricing becomes prohibitively expensive at scale. Operates as a closed ecosystem — doesn't correlate with Nagios, NetScout, or ThousandEyes data.</p>
+        <ul>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Application Observability</strong> provides OpenTelemetry-native APM with unified metrics, logs, traces, and profiles — no proprietary agents</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Knowledge Graph</strong> auto-discovers service dependencies and provides automated RCA via the SAAFE model</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Usage-based pricing</strong> by telemetry volume (not per-host) — significantly more cost-effective at scale</li>
+        </ul>
+      </div>
+      <div class="tool-card">
+        <div class="tc-top">
+          <div class="tc-icon"><i class="fa-solid fa-globe"></i></div>
+          <span class="tc-badge complement">Integrate → Replace</span>
+        </div>
+        <h3>ThousandEyes</h3>
+        <p><strong>Current role:</strong> Internet and network path monitoring, synthetic transaction monitoring, end-user experience measurement from external vantage points.</p>
+        <p><strong>Phase 1 — Integrate:</strong> ThousandEyes data can flow into Grafana via API integrations. Correlate network path data alongside infrastructure, application, and log data in unified dashboards — solving the isolation problem immediately.</p>
+        <ul>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Phase 2 — Replace:</strong> Grafana Cloud Synthetic Monitoring (k6) provides equivalent synthetic checks from 20+ global locations</li>
+          <li><i class="fa-solid fa-chevron-right"></i>Synthetic checks natively correlated with backend metrics, logs, and traces in a single dashboard</li>
+          <li><i class="fa-solid fa-chevron-right"></i>Monitoring-as-code via JavaScript, Terraform, or GUI — no separate platform needed</li>
+        </ul>
+      </div>
+      <div class="tool-card">
+        <div class="tc-top">
+          <div class="tc-icon"><i class="fa-solid fa-network-wired"></i></div>
+          <span class="tc-badge integrate">Integrate</span>
+        </div>
+        <h3>NetScout</h3>
+        <p><strong>Current role:</strong> Deep packet inspection (DPI), network performance management, service assurance for carrier-grade and enterprise networks.</p>
+        <p><strong>Approach:</strong> NetScout provides specialised deep-packet-level network visibility. Solve the isolation problem first — then evaluate replacement as BNM's network modernises.</p>
+        <ul>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Integrate:</strong> NetScout metrics ingested via SNMP, syslog, or custom exporters into Grafana's 200+ data source plugins</li>
+          <li><i class="fa-solid fa-chevron-right"></i>Grafana becomes the <strong>unified correlation layer</strong> — side-by-side visualisation of NetScout network data alongside application and infrastructure telemetry</li>
+          <li><i class="fa-solid fa-chevron-right"></i>For RENTAS/SWIFT network monitoring, specialised DPI may remain, but Grafana unifies the view</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="connector-band">
+      <i class="fa-solid fa-route"></i>
+      <strong>Consolidation Path —</strong> Nagios (Phase 1, 0–6 months) → Dynatrace (Phase 2, 3–9 months) → ThousandEyes (Phase 2–3, 6–12 months) → NetScout integration (immediate, evaluate replacement ongoing)
+    </div>
+  </section>
+
+  <!-- §04 Personas -->
+  <section id="personas" class="section">
+    <div class="sec-header">
+      <div class="sec-num" aria-hidden="true">04</div>
+      <div class="sec-title-block">
+        <div class="eyebrow">Target Audience</div>
+        <h2>Key Personas at BNM</h2>
+        <p class="sec-sub">Six roles to engage — each with tailored messaging angles and entry points</p>
+      </div>
+    </div>
+
+    <div class="persona-stack">
+      <div class="persona-card">
+        <div class="persona-label"><div class="persona-role">Chief Information Officer</div></div>
+        <div class="persona-content">
+          <p><strong>Cares about:</strong> Technology risk management, cost optimisation, digital transformation execution, RMiT compliance, vendor consolidation, supporting DAIH, CBDC, and open finance.</p>
+          <p><strong>Messaging:</strong> "Consolidating four siloed monitoring tools into a single unified platform reduces technology risk, lowers TCO, and accelerates your digital transformation initiatives — from CBDC to open finance — while meeting RMiT standards by design."</p>
+          <p><strong>Entry point:</strong> Strategic briefing on observability consolidation and digital infrastructure modernisation.</p>
+        </div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-label"><div class="persona-role">Head of Technology Governance</div></div>
+        <div class="persona-content">
+          <p><strong>Cares about:</strong> Audit readiness, TRMF, RMiT compliance, standardisation, board reporting on technology health, vendor governance.</p>
+          <p><strong>Messaging:</strong> "Unified observability gives you a single source of truth for technology health metrics — service availability, incident response times, patching status — in one dashboard for board reporting."</p>
+          <p><strong>Entry point:</strong> Compliance and governance value proposition — how Grafana simplifies RMiT reporting.</p>
+        </div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-label"><div class="persona-role">Head of Cybersecurity Compliance</div></div>
+        <div class="persona-content">
+          <p><strong>Cares about:</strong> Cyber resilience, threat detection, log aggregation and analysis, incident response speed, SWIFT CSP compliance, Financial Threat Intelligence Platform.</p>
+          <p><strong>Messaging:</strong> "Grafana Loki provides centralised log aggregation with high-performance querying — correlate security events with infrastructure and application telemetry in real time."</p>
+          <p><strong>Entry point:</strong> Security observability — log correlation, incident response acceleration.</p>
+        </div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-label"><div class="persona-role">Deputy Director, Enterprise Tech / BCM</div></div>
+        <div class="persona-content">
+          <p><strong>Cares about:</strong> Business continuity management, DR readiness, third-party risk, failover testing, operational resilience metrics, single points of failure.</p>
+          <p><strong>Messaging:</strong> "Knowledge Graph automatically maps all service dependencies — identifying single points of failure before they cause outages. Combined with Synthetic Monitoring, you can continuously validate DR readiness."</p>
+          <p><strong>Entry point:</strong> Operational resilience and business continuity monitoring.</p>
+        </div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-label"><div class="persona-role">Director, Digital Technology Infrastructure</div></div>
+        <div class="persona-content">
+          <p><strong>Cares about:</strong> System availability (RENTAS, SWIFT), infrastructure modernisation, server architecture, middleware (WebLogic, WebSphere, MQ), databases, daily operations monitoring.</p>
+          <p><strong>Messaging:</strong> "Replace Nagios's script-based monitoring with Grafana Alloy — covering your Oracle, SQL Server, middleware, and Linux/AIX environments with pre-built dashboards and intelligent alerting."</p>
+          <p><strong>Entry point:</strong> Technical proof-of-value focused on infrastructure monitoring modernisation.</p>
+        </div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-label"><div class="persona-role">Head of Innovation</div></div>
+        <div class="persona-content">
+          <p><strong>Cares about:</strong> New digital initiatives, AI adoption, fintech ecosystem, observability for new platforms (DAIH, digital banks, CBDC infrastructure), modern tooling standards.</p>
+          <p><strong>Messaging:</strong> "As BNM builds new digital infrastructure for CBDC, tokenised deposits, and open finance APIs, Grafana provides the observability foundation built on open standards (OpenTelemetry)."</p>
+          <p><strong>Entry point:</strong> Innovation partnership for new digital infrastructure observability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- §05 Discovery -->
+  <section id="discovery" class="section">
+    <div class="sec-header">
+      <div class="sec-num" aria-hidden="true">05</div>
+      <div class="sec-title-block">
+        <div class="eyebrow">Sales Enablement</div>
+        <h2>Discovery Questions</h2>
+        <p class="sec-sub">Use these questions in conversations to uncover pain, quantify impact, and position Grafana effectively</p>
+      </div>
+    </div>
+
+    <div class="dq-grid">
+      <div class="dq-group-label">Understanding the Current State</div>
+      <div class="dq-item">"Walk me through what happens when a critical incident occurs — say RENTAS or SWIFT has a performance issue. How do your teams triage and find root cause today?"</div>
+      <div class="dq-item">"How many separate monitoring tools and dashboards do your engineers need to check during an incident? How long does it take to correlate data across Nagios, Dynatrace, NetScout, and ThousandEyes?"</div>
+      <div class="dq-item">"What is your current mean time to resolution for critical incidents? How does that compare to your RMiT target of 120 minutes per incident?"</div>
+      <div class="dq-item">"How many people are typically pulled into a war room during a major incident? How much time is spent on manual correlation versus actual problem-solving?"</div>
+
+      <div class="dq-group-label">Quantifying Pain (Cost &amp; Risk)</div>
+      <div class="dq-item">"What is the total annual cost of your four monitoring platforms combined — licensing, infrastructure, training, and staff overhead?"</div>
+      <div class="dq-item">"How many FTEs are dedicated to maintaining Nagios scripts, plugins, and check configurations? What could they be doing instead?"</div>
+      <div class="dq-item">"What is the business impact of a RENTAS or SWIFT outage — in terms of regulatory exposure, financial penalties, and reputational risk?"</div>
+      <div class="dq-item">"How confident is your board that technology risk metrics are accurate, given they're aggregated from four separate monitoring tools?"</div>
+
+      <div class="dq-group-label">Future State &amp; Decision Criteria</div>
+      <div class="dq-item">"As you build infrastructure for the Digital Asset Innovation Hub, CBDC, and open finance APIs — how are you planning to monitor those new systems?"</div>
+      <div class="dq-item">"What would it mean for your team if you could correlate a ThousandEyes external check failure with a Dynatrace application trace and a Nagios infrastructure alert — all in one view, in under 60 seconds?"</div>
+      <div class="dq-item">"Is avoiding vendor lock-in a priority? How important are open standards like OpenTelemetry to your future architecture decisions?"</div>
+
+      <div class="dq-group-label">Regulatory &amp; Compliance</div>
+      <div class="dq-item">"How do you currently aggregate RMiT compliance data — service availability, incident response times, patching status — for board reporting? Is it automated or manual?"</div>
+      <div class="dq-item">"After the BSN penalty for exceeding RMiT downtime thresholds, has there been increased scrutiny on your own infrastructure's resilience and monitoring capabilities?"</div>
+      <div class="dq-item">"How do you track and report on cyber resilience metrics — threat detection time, incident response SLAs, log retention — across your current toolset?"</div>
+    </div>
+  </section>
+
+  <!-- §06 Value Proposition -->
+  <section id="value" class="section">
+    <div class="sec-header">
+      <div class="sec-num" aria-hidden="true">06</div>
+      <div class="sec-title-block">
+        <div class="eyebrow">Value Framework</div>
+        <h2>Grafana Value Proposition for BNM</h2>
+        <p class="sec-sub">Framed around Grafana's four Value Drivers, tailored to BNM's context</p>
+      </div>
+    </div>
+
+    <div class="value-grid cols-4">
+      <div class="value-card">
+        <div class="vc-num" aria-hidden="true">01</div>
+        <h3>Maximise Reliability</h3>
+        <p><strong>Before:</strong> 30–45 min correlating data during incidents. MTTR exceeds RMiT thresholds.</p>
+        <p><strong>After:</strong> Unified metrics, logs, traces, synthetics. Knowledge Graph auto-correlates. MTTR under 60 minutes. Proactive detection before customer impact.</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num" aria-hidden="true">02</div>
+        <h3>Lower Total Cost of Ownership</h3>
+        <p><strong>Before:</strong> Four tool licences + four maintenance teams + Dynatrace per-host pricing growing with infrastructure.</p>
+        <p><strong>After:</strong> Single platform with usage-based pricing. Tool consolidation savings. Adaptive Telemetry reduces data costs by up to 80%.</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num" aria-hidden="true">03</div>
+        <h3>De-Risk Operations</h3>
+        <p><strong>Before:</strong> Dynatrace proprietary agents create vendor lock-in. Data in proprietary formats.</p>
+        <p><strong>After:</strong> Open standards (OpenTelemetry, Prometheus). No proprietary lock-in. 200+ data source integrations. Flexible deployment.</p>
+      </div>
+      <div class="value-card">
+        <div class="vc-num" aria-hidden="true">04</div>
+        <h3>Accelerate Innovation</h3>
+        <p><strong>Before:</strong> New digital initiatives lack observability standards. Legacy Nagios can't monitor modern architectures.</p>
+        <p><strong>After:</strong> New services observable from day one with OpenTelemetry. Pre-built dashboards. Developers self-serve without bottlenecks.</p>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-diamond"></div></div>
+
+    <h2 style="margin-bottom: 1.5rem;">Competitive Positioning Summary</h2>
+    <table class="comp-table">
+      <thead>
+        <tr><th>Dimension</th><th>Current State (4 Siloed Tools)</th><th>Grafana Cloud</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Root Cause Analysis</td><td>Manual correlation across 4 dashboards. 30–45 min added per incident</td><td>Unified signals. Knowledge Graph auto-correlates. Seconds, not minutes</td></tr>
+        <tr><td>Instrumentation</td><td>Nagios scripts + Dynatrace OneAgent (proprietary) + NetScout probes + ThousandEyes agents</td><td>Single collector (Grafana Alloy), OpenTelemetry-native, vendor-neutral</td></tr>
+        <tr><td>Pricing Model</td><td>Dynatrace per-host, ThousandEyes per-agent, Nagios custom, NetScout enterprise</td><td>Usage-based (telemetry volume). Predictable, scales with actual usage</td></tr>
+        <tr><td>Vendor Lock-in</td><td>High (Dynatrace proprietary data). Medium (ThousandEyes/Cisco ecosystem)</td><td>None. Open standards. Open-source foundation. Data portability</td></tr>
+        <tr><td>AI Capabilities</td><td>Dynatrace Davis AI (closed, black-box)</td><td>Grafana Assistant proposes hypotheses for engineers to validate. Transparent, across all data sources</td></tr>
+        <tr><td>Cloud-Native Readiness</td><td>Nagios: None. Dynatrace: Yes. NetScout: Limited. ThousandEyes: Yes</td><td>Fully cloud-native. Kubernetes, containers, serverless — all native</td></tr>
+        <tr><td>Compliance Reporting</td><td>Aggregated manually from 4 tools</td><td>Single platform, unified dashboards, automated reporting</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- §07 Customer Stories -->
+  <section id="stories" class="section">
+    <div class="sec-header">
+      <div class="sec-num" aria-hidden="true">07</div>
+      <div class="sec-title-block">
+        <div class="eyebrow">Proof Points</div>
+        <h2>Relevant Customer Stories</h2>
+        <p class="sec-sub">Stories that mirror BNM's situation — reference in conversations with iZeno and the prospect</p>
+      </div>
+    </div>
+
+    <div class="story-grid">
+      <div class="story-cell">
+        <div class="story-industry">Financial Services · Banking</div>
+        <a href="https://grafana.com/success/erste-digital/" target="_blank" class="story-title">Erste Digital (Erste Group)</a>
+        <p><strong>Most relevant match.</strong> One of the largest banking groups in Central Europe. Faced exactly what BNM faces: fragmented, legacy tool-heavy environment with 250+ Grafana OSS instances, slowing incident response — in a strictly regulated banking environment.</p>
+        <p>Adopted Grafana Cloud with OpenTelemetry. Single place for all metrics, logs, and traces. Onboarding reduced from weeks to days.</p>
+        <blockquote>"We now have a single place where everyone goes and finds his information. Metrics, logs, traces."</blockquote>
+      </div>
+      <div class="story-cell">
+        <div class="story-industry">Digital Banking</div>
+        <a href="https://grafana.com/success/leading-digital-banking-platform-reduces-mttr-grafana-assistant-investigations/" target="_blank" class="story-title">Leading Digital Banking Platform</a>
+        <p>Serves hundreds of US financial institutions. Shifted to Grafana Cloud and adopted Grafana Assistant to accelerate troubleshooting. Environment spans legacy and modern services — similar to BNM's hybrid estate.</p>
+        <p>Reduced MTTR by up to <strong>~60%</strong>. Expanded observability access across engineering roles. Assistant "responds like an engineer."</p>
+      </div>
+      <div class="story-cell">
+        <div class="story-industry">Ad Tech · Nagios Replacement</div>
+        <a href="https://grafana.com/success/adform/" target="_blank" class="story-title">Adform</a>
+        <p><strong>Directly relevant for the Nagios replacement narrative.</strong> Was running Graphite, Nagios, Zadig, Graylog, ELK Stack, and multiple Prometheus instances. Decision: "scrap everything and create one central and unified system, all powered by Grafana."</p>
+        <p>Transformed 1,300 data sources into one central observability system.</p>
+      </div>
+      <div class="story-cell">
+        <div class="story-industry">Financial Services · Tool Consolidation</div>
+        <a href="https://grafana.com/success/blockchain-from-datadog-to-grafana-cloud/" target="_blank" class="story-title">Leading Financial Infrastructure Company</a>
+        <p>Using disparate tools from acquisitions that slowed incident response. Consolidated on Grafana Cloud for cost control and streamlined troubleshooting.</p>
+        <blockquote>"We had all this telemetry in different places. You had to jump between different tools to figure out what happened."</blockquote>
+      </div>
+      <div class="story-cell">
+        <div class="story-industry">Ad Tech · 18 Tools → 1 Platform</div>
+        <a href="https://grafana.com/success/miq/" target="_blank" class="story-title">MiQ</a>
+        <p>Running 18 tools or components for monitoring. Context switching made debugging difficult and time-consuming.</p>
+        <p>Reduced incident response from nearly an hour to <strong>under 15 minutes</strong>. Reduced costs by $10,000 annually.</p>
+      </div>
+      <div class="story-cell">
+        <div class="story-industry">Fintech · Compliance-Driven</div>
+        <a href="https://grafana.com/success/uni-cards/" target="_blank" class="story-title">Uni Cards</a>
+        <p>Finance domain where audits are frequent and every tool must be compliant. Migrated from self-managed OSS to Grafana Cloud to eliminate upgrade, security patch, and compliance burden.</p>
+        <blockquote>"In the finance domain, audits are frequent and every tool must be up to date and compliant."</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- §08 Engagement Plan -->
+  <section id="engagement" class="section">
+    <div class="sec-header">
+      <div class="sec-num" aria-hidden="true">08</div>
+      <div class="sec-title-block">
+        <div class="eyebrow">Go-To-Market</div>
+        <h2>Engagement Strategy for iZeno</h2>
+        <p class="sec-sub">Three-phase approach from discovery through business case — with iZeno positioned as the trusted implementation partner</p>
+      </div>
+    </div>
+
+    <div class="ts-items">
+      <div class="ts-card">
+        <div class="ts-hdr">
+          <span class="ts-step">Phase 1</span>
+          <h3>Discovery &amp; Education</h3>
+          <span class="ts-badge">Weeks 1–4</span>
+        </div>
+        <p>Initial outreach to the CIO and Head of Technology Governance — position as a strategic briefing on "Observability Modernisation for Central Banks."</p>
+        <ul>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Workshop:</strong> "Unified Observability for Financial Regulators" — 90-minute session demonstrating unified infrastructure, APM, network, and synthetic monitoring</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Share the Erste Digital case study</strong> — most relevant financial services story with regulatory parallels</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Run discovery questions</strong> from Section 05 to quantify pain and build the business case</li>
+        </ul>
+      </div>
+      <div class="ts-card">
+        <div class="ts-hdr">
+          <span class="ts-step">Phase 2</span>
+          <h3>Technical Proof of Value</h3>
+          <span class="ts-badge">Weeks 4–10</span>
+        </div>
+        <p>Select a non-critical system (e.g., internal portal or test environment) to demonstrate Grafana Cloud with unified observability.</p>
+        <ul>
+          <li><i class="fa-solid fa-chevron-right"></i>Metrics collection via <strong>Grafana Alloy</strong> (replacing Nagios checks)</li>
+          <li><i class="fa-solid fa-chevron-right"></i>Log aggregation via <strong>Loki</strong> (security and application logs)</li>
+          <li><i class="fa-solid fa-chevron-right"></i>Application tracing with <strong>OpenTelemetry</strong> (demonstrating Dynatrace alternative)</li>
+          <li><i class="fa-solid fa-chevron-right"></i>Synthetic monitoring with <strong>k6</strong> (demonstrating ThousandEyes alternative)</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>NetScout data integration</strong> via data source plugin</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Simulate an incident</strong> and show correlation across all signals in one dashboard</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>RMiT compliance dashboards:</strong> Pre-built views for service availability, incident metrics, technology health</li>
+        </ul>
+      </div>
+      <div class="ts-card">
+        <div class="ts-hdr">
+          <span class="ts-step">Phase 3</span>
+          <h3>Business Case &amp; Expansion</h3>
+          <span class="ts-badge">Weeks 10–16</span>
+        </div>
+        <p>Build the ROI case and propose a phased rollout — Nagios first (lowest risk, highest immediate value), then Dynatrace, then ThousandEyes.</p>
+        <ul>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>ROI case:</strong> Tool consolidation savings + MTTR improvement + FTE redeployment + compliance risk reduction</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Executive presentation:</strong> Before/After scenarios using Grafana's Value Driver framework</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Phased rollout proposal:</strong> Start Nagios → Dynatrace → ThousandEyes over 12 months</li>
+          <li><i class="fa-solid fa-chevron-right"></i><strong>Position iZeno</strong> as implementation partner for migration, training, dashboard development, managed services</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="principle-box">
+      <div class="pb-main">
+        <h3>iZeno Partner Value</h3>
+        <p>iZeno's role is critical as the <strong>trusted local implementation partner</strong>. Position iZeno to deliver the technical execution that makes the business case real — from migration to managed services.</p>
+      </div>
+      <div>
+        <ul class="pb-list">
+          <li><i class="fa-solid fa-chevron-right"></i>Migration planning and execution (Nagios → Alloy, Dynatrace → Application Observability)</li>
+          <li><i class="fa-solid fa-chevron-right"></i>Custom dashboard development for RENTAS, SWIFT, and middleware systems</li>
+          <li><i class="fa-solid fa-chevron-right"></i>RMiT compliance dashboard templates</li>
+          <li><i class="fa-solid fa-chevron-right"></i>Training and enablement for BNM's technology teams</li>
+          <li><i class="fa-solid fa-chevron-right"></i>Ongoing managed observability services</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><div class="footer-lbl">Owner</div><div class="footer-val">Rene Wong · Strategic Channel Manager · Channel Sales</div></div>
+    <div class="footer-col"><div class="footer-lbl">Partner</div><div class="footer-val">iZeno · Malaysia</div></div>
+    <div class="footer-col"><div class="footer-lbl">Last Updated</div><div class="footer-val">May 13, 2026</div></div>
+    <div class="footer-col"><div class="footer-lbl">Sources</div><div class="footer-val">Grafana knowledge base, BNM publications, RMiT policy, Grafana customer stories, web research</div></div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.07 });
+document.querySelectorAll('.section').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
